@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "../../Local Sites/jip-test/app/public/wp-content/themes/jip-theme/templates"
+		},
+		{
+			"path": "../../Local Sites/jip-test/app/public/wp-content/plugins/jip-core"
+		},
+		{
+			"path": "../../Local Sites/jip-test/app/public/wp-content/themes/jip-theme"
+		},
+		{
+			"path": "../../Local Sites/jip-test/app/public/wp-content/plugins"
+		}
+	],
+	"settings": {}
+}
