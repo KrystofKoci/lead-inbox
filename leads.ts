@@ -12,7 +12,7 @@ const leads: Lead[] = [
 ];
 
 const newLeads = leads.filter(lead => lead.status === "new");
-console.log(newLeads); // Output: 1
+console.log("Výpis nových leadů",newLeads); // Output: 1
 
 const peter = leads[1];
 
@@ -26,7 +26,7 @@ function countByStatus(leads: Lead[], status: Lead["status"]): number {
     const matching = leads.filter(lead => lead.status === status);
     return matching.length;
 }
-console.log(countByStatus(leads, "new")); // Output: 2
-console.log(leads[1]?.phone?.length);
+console.log("Počet nových leadů:", countByStatus(leads, "new")); // Output: 2
+console.log("Délka telefonního čísla Petra:", leads[1]?.phone?.length);
 const email = leads.map(lead => lead.email);
-console.log(email); // Output: ["jana@example.com", "petr@example.com", "eva@example.com"]
+console.log("E-maily leadů:", email); // Output: ["jana@example.com", "petr@example.com", "eva@example.com"]
