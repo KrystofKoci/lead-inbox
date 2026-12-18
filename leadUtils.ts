@@ -18,3 +18,16 @@ export function countByStatus(leads: Lead[], status: Lead["status"]): number {
 export function findLeadByName(leads: Lead[], name: string): Lead | undefined {
   return leads.find((lead) => lead.name === name);
 }
+
+export function upgradeLeadStatus(
+  leads: Lead[],
+  email: string,
+  newStatus: Lead["status"],
+): Lead[] {
+  return leads.map((lead) => {
+    if (lead.email === email) {
+      return { ...lead, status: newStatus };
+    }
+    return lead;
+  });
+}
