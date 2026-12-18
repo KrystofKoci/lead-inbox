@@ -1,9 +1,5 @@
-type Lead = {
-  name: string;
-  email: string;
-  status: "new" | "contacted" | "lost";
-  phone?: string;
-};
+import { countByStatus, findLeadByEmail, formatLead } from "./leadUtils";
+import type { Lead } from "./types";
 
 const leads: Lead[] = [
   { name: "Jana Novakova", email: "jana@example.com", status: "new" },
@@ -27,22 +23,10 @@ if (peter?.phone) {
   console.log("Telefon chybí"); //třeba text, že telefon chybí
 }
 
-function countByStatus(leads: Lead[], status: Lead["status"]): number {
-  const matching = leads.filter((lead) => lead.status === status);
-  return matching.length;
-}
 console.log("Počet nových leadů:", countByStatus(leads, "new")); // Output: 2
 console.log("Délka telefonního čísla Petra:", peter?.phone?.length);
 const emails = leads.map((lead) => lead.email);
 console.log("E-maily leadů:", emails); // Output: ["jana@example.com", "petr@example.com", "eva@example.com"]
-
-function formatLead(lead: Lead): string {
-  return `${lead.name} (${lead.email})`;
-}
-
-function findLeadByEmail(leads: Lead[], email: string): Lead | undefined {
-  return leads.find((lead) => lead.email === email);
-}
 
 //console.log("formatLead:", formatLead(leads[0])); NAHRAZENÍ FUNKCÍ NÍŽE Output: "Jana Novakova (jana@example.com)"
 const jana = leads.find((lead) => lead.email === "Jana Novakova");
