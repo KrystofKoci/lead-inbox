@@ -3,6 +3,7 @@ import type { Lead } from "./types";
 export function formatLead(lead: Lead): string {
   return `${lead.name} (${lead.email})`;
 }
+
 export function findLeadByEmail(
   leads: Lead[],
   email: string,

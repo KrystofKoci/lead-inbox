@@ -28,12 +28,11 @@ console.log("Délka telefonního čísla Petra:", peter?.phone?.length);
 const emails = leads.map((lead) => lead.email);
 console.log("E-maily leadů:", emails); // Output: ["jana@example.com", "petr@example.com", "eva@example.com"]
 
-//console.log("formatLead:", formatLead(leads[0])); NAHRAZENÍ FUNKCÍ NÍŽE Output: "Jana Novakova (jana@example.com)"
-const jana = leads.find((lead) => lead.email === "Jana Novakova");
+const jana = leads.find((lead) => lead.name === "Jana Novakova");
 if (jana) {
   console.log("Jana lead:", formatLead(jana));
 }
-console.log("findLeadByEmail:", findLeadByEmail(leads, "jana@example.com")); // Output: { name: "Jana Novakova", email: "jana@example.com"}
+console.log("findLeadByEmail:", findLeadByEmail(leads, "jana@example.com"));
 const found = findLeadByEmail(leads, "eva@example.com");
 if (found) {
   console.log("Found lead:", formatLead(found));
