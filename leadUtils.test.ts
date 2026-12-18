@@ -6,6 +6,7 @@ import {
   findLeadByName,
 } from "./leadUtils";
 import type { Lead } from "./types";
+import { upgradeLeadStatus } from "./leadUtils";
 
 describe("leadUtils", () => {
   const leads: Lead[] = [
@@ -56,6 +57,17 @@ describe("leadUtils", () => {
     it("should return undefined for a non-existent name", () => {
       const lead = findLeadByName(leads, "Non Existent");
       expect(lead).toBeUndefined();
+    });
+  });
+  describe("upgradeLeadStatus", () => {
+    it("should upgrade the status of a lead", () => {
+      const updatedLeads = upgradeLeadStatus(
+        leads,
+        "jana@example.com",
+        "contacted",
+      );
+      const updatedLead = findLeadByEmail(updatedLeads, "jana@example.com");
+      expect(updatedLead?.status).toBe("contacted");
     });
   });
 });
