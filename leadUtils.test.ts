@@ -1,5 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { countByStatus, findLeadByEmail, formatLead } from "./leadUtils";
+import {
+  countByStatus,
+  findLeadByEmail,
+  formatLead,
+  findLeadByName,
+} from "./leadUtils";
 import type { Lead } from "./types";
 
 describe("leadUtils", () => {
@@ -40,6 +45,17 @@ describe("leadUtils", () => {
       const lead = leads.find((lead) => lead.name === "Jana Novakova");
       if (!lead) throw new Error("Lead not found");
       expect(formatLead(lead)).toBe("Jana Novakova (jana@example.com)");
+    });
+  });
+  describe("findLeadByName", () => {
+    it("should find a lead by name", () => {
+      const lead = findLeadByName(leads, "Peter Dvorak");
+      expect(lead).toBeDefined();
+      expect(lead?.email).toBe("petr@example.com");
+    });
+    it("should return undefined for a non-existent name", () => {
+      const lead = findLeadByName(leads, "Non Existent");
+      expect(lead).toBeUndefined();
     });
   });
 });

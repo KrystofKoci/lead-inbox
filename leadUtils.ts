@@ -14,3 +14,7 @@ export function countByStatus(leads: Lead[], status: Lead["status"]): number {
   const matching = leads.filter((lead) => lead.status === status);
   return matching.length;
 }
+
+export function findLeadByName(leads: Lead[], name: string): Lead | undefined {
+  return leads.find((lead) => lead.name === name);
+}
