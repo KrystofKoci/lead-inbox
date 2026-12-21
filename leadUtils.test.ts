@@ -1,12 +1,13 @@
 import { describe, it, expect } from "vitest";
 import {
   countByStatus,
+  filterLeads,
   findLeadByEmail,
-  formatLead,
   findLeadByName,
+  formatLead,
+  upgradeLeadStatus,
 } from "./leadUtils";
 import type { Lead } from "./types";
-import { upgradeLeadStatus } from "./leadUtils";
 
 describe("leadUtils", () => {
   const leads: Lead[] = [
@@ -68,6 +69,24 @@ describe("leadUtils", () => {
       );
       const updatedLead = findLeadByEmail(updatedLeads, "jana@example.com");
       expect(updatedLead?.status).toBe("contacted");
+    });
+  });
+
+  describe("filterLeads", () => {
+    it("should filter by query", () => {
+      const result = filterLeads(leads, "jana");
+      expect(result).toHaveLength(1);
+      expect(result[0]?.name).toBe("Jana Novakova");
+    });
+
+    it("should filter by status when query is empty", () => {
+      const result = filterLeads(leads, "", "new");
+      expect(result).toHaveLength(2);
+    });
+
+    it("should return an empty array when nothing matches", () => {
+      const result = filterLeads(leads, "xyz");
+      expect(result).toEqual([]);
     });
   });
 });
